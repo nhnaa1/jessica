@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Say Hello ♡</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="flower.png">
+<style>
+:root {
+  --bg: #faf8f6;
+  --ink: #1c1715;
+  --muted: #3d342f;
+  --matcha: #46603a;
+  --line: #e7e1dc;
+  --accent: #a14762;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+/* Photo background: change the file name below to your own photo.
+   --wash controls how much the photo is lightened (0 = full photo, 1 = plain colour). */
+body::before {
+  --wash: 0.6;
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(rgba(250, 248, 246, var(--wash)), rgba(250, 248, 246, var(--wash))),
+    url("background.jpg") center / cover no-repeat;
+}
+a { color: inherit; }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+p { margin: 0; }
+.wrap { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
+
+/* Top utility bar */
+.topbar { border-bottom: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+.topbar .wrap { display: flex; justify-content: flex-end; align-items: center; padding-top: 8px; padding-bottom: 8px; gap: 16px; flex-wrap: wrap; }
+.tools { display: flex; align-items: center; gap: 20px; }
+.topbar button { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; }
+.topbar button:hover, .topbar button[aria-pressed="true"] { color: var(--ink); }
+.topbar button[aria-pressed="true"] { border-bottom: 1px solid var(--accent); }
+.lang { display: flex; gap: 8px; }
+
+/* Search */
+#searchPanel { border-bottom: 1px solid var(--line); background: rgba(255,255,255,.7); }
+#searchPanel .wrap { padding-top: 16px; padding-bottom: 16px; }
+#q { width: 100%; padding: 12px 16px; font: inherit; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink); }
+#results { list-style: none; margin: 12px 0 0; padding: 0; }
+#results li { padding: 6px 0; }
+#results a { text-decoration: none; }
+#results a:hover { color: var(--accent); }
+#results small { color: var(--muted); margin-left: 8px; }
+
+/* Header + menu */
+header .wrap { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; padding-top: 28px; padding-bottom: 28px; }
+.logo { font-family: "Fraunces", Georgia, serif; font-size: 22px; }
+nav { display: flex; flex-wrap: wrap; gap: 8px 26px; }
+nav a { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); text-decoration: none; padding-bottom: 3px; border-bottom: 1px solid transparent; transition: color .2s, border-color .2s; }
+nav a:hover { color: var(--ink); }
+nav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--accent); }
+
+/* Page */
+main { padding: 56px 0 96px; }
+.narrow { max-width: 720px; }
+.tag { display: inline-block; color: var(--accent); font-size: 14px; margin-bottom: 20px; }
+h1 { font-family: "Fraunces", Georgia, serif; font-weight: 400; font-size: clamp(40px, 6.5vw, 64px); line-height: 1.08; letter-spacing: -0.02em; margin: 0 0 24px; }
+.intro { color: var(--muted); font-size: 18px; }
+
+.card { background: rgba(255, 255, 255, 0.7); border: 1px solid var(--line); border-radius: 8px; padding: 8px 28px; margin-top: 40px; }
+.contact { display: grid; grid-template-columns: 180px 1fr; gap: 8px 32px; align-items: baseline; padding: 22px 0; border-bottom: 1px solid var(--line); }
+.contact:last-child { border-bottom: 0; }
+.contact h3 { font-family: "Fraunces", Georgia, serif; font-weight: 500; font-size: 18px; margin: 0; }
+.contact a { text-decoration: none; border-bottom: 1px solid var(--accent); transition: color .2s; }
+.contact a:hover { color: var(--accent); }
+
+.message { padding: 28px; }
+.message h2 { font-family: "Fraunces", Georgia, serif; font-weight: 500; font-size: 22px; margin: 0 0 16px; }
+.message label { display: block; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 18px 0 6px; }
+.message input, .message textarea { width: 100%; padding: 12px 14px; font: inherit; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 6px; resize: vertical; }
+.message input:focus, .message textarea:focus { border-color: var(--accent); outline: 0; }
+.send { margin-top: 24px; padding: 12px 26px; border: 0; border-radius: 999px; background: var(--matcha); color: #fff; font: inherit; font-size: 14px; cursor: pointer; transition: background .2s; }
+.send:hover { background: var(--accent); }
+.form-note { margin-top: 14px; font-size: 14px; color: var(--muted); }
+
+.closing { margin-top: 48px; font-family: "Fraunces", Georgia, serif; font-size: 22px; }
+
+/* Previous / next page buttons */
+.pager { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 56px; }
+.pager a { display: inline-flex; align-items: center; gap: 8px; padding: 8px 18px; background: rgba(255,255,255,.7); border: 1px solid var(--line); border-radius: 999px; font-size: 14px; text-decoration: none; color: var(--ink); transition: border-color .2s, color .2s, transform .2s; }
+.pager a:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+.pager .next { margin-left: auto; flex-direction: row-reverse; }
+.pager .dir { color: var(--accent); }
+.pager .ttl { font-family: "Fraunces", Georgia, serif; font-size: 15px; }
+
+/* Footer */
+footer { border-top: 1px solid var(--line); background: rgba(250,248,246,.35); font-size: 14px; }
+.cols { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 40px; padding: 48px 0 32px; }
+footer h3 { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--matcha); font-weight: 500; margin: 0 0 14px; }
+footer .brand { font-family: "Fraunces", Georgia, serif; font-size: 20px; margin-bottom: 6px; }
+footer ul { list-style: none; margin: 0; padding: 0; }
+footer li { padding: 3px 0; }
+footer a { text-decoration: none; color: var(--muted); }
+footer a:hover { color: var(--accent); }
+.made { text-align: center; padding: 24px 0; border-top: 1px solid var(--line); color: var(--muted); }
+center { display: block; padding: 12px 24px 40px; }
+center h6 { margin: 0; font-size: 12px; font-weight: 400; color: var(--muted); }
+
+@media (max-width: 800px) { .cols { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) {
+  main { padding-top: 32px; }
+  .contact { grid-template-columns: 1fr; gap: 4px; }
+  .cols { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="tools">
+      <button id="searchBtn" aria-expanded="false" aria-controls="searchPanel" data-bm="Cari">Search</button>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-l="en" aria-pressed="true">EN</button>
+        <span aria-hidden="true">|</span>
+        <button type="button" data-l="bm" aria-pressed="false">BM</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="searchPanel" hidden>
+  <div class="wrap">
+    <input id="q" type="search" placeholder="Search pages…" aria-label="Search pages" autocomplete="off">
+    <ul id="results"></ul>
+  </div>
+</div>
+
+<header>
+  <div class="wrap">
+    <div class="logo">Jessica Fellycia ♡</div>
+    <nav aria-label="Main">
+      <a href="index.html" data-bm="Utama">Home</a>
+      <a href="background.html" data-bm="Latar Belakang">Background</a>
+      <a href="background.html#friends" data-bm="Kawan-kawan">Friends</a>
+      <a href="achievement.html" data-bm="Pencapaian">Achievements</a>
+      <a href="gallery.html" data-bm="Galeri">Gallery</a>
+      <a href="contact.html" aria-current="page" data-bm="Hubungi">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="narrow">
+    <span class="tag" data-bm="Jangan malu! 💌">Don’t be shy! 💌</span>
+    <h1 data-bm="Jom bertegur sapa!">Let’s say hello!</h1>
+    <p class="intro" data-bm="Terima kasih kerana melawat laman web kecil saya! Nak berbual, ucap hai atau kongsi sesuatu yang menarik? Di sinilah anda boleh cari saya.">
+      Thanks for visiting my little website!
+      Want to chat, say hi or share something cool?
+      Here’s where you can find me.
+    </p>
+
+    <section class="card">
+      <div class="contact">
+        <h3 data-bm="✉️ E-mel">✉️ Email</h3>
+        <a href="mailto:sikamichael05@gmail.com">sikamichael05@gmail.com</a>
+      </div>
+
+      <div class="contact">
+        <h3>📸 Instagram</h3>
+        <a href="https://www.instagram.com/itsjessicamichael_/?hl=en"
+           target="_blank" rel="noopener noreferrer">
+          @itsjessicamichael_ ↗
+        </a>
+      </div>
+
+      <div class="contact">
+        <h3>🎵 TikTok</h3>
+        <a href="https://www.tiktok.com/@your_tiktok"
+           target="_blank" rel="noopener noreferrer">
+          @your_tiktok ↗
+        </a>
+      </div>
+
+      <div class="contact">
+        <h3 data-bm="📍 Berpusat di">📍 Based in</h3>
+        <p>Miri, Sarawak</p>
+      </div>
+    </section>
+
+    <section class="card message" id="message">
+      <h2 data-bm="Hantar mesej kepada saya">Send me a message</h2>
+      <form id="msgForm">
+        <label for="mName" data-bm="Nama">Name</label>
+        <input id="mName" name="name" type="text" required autocomplete="name">
+
+        <label for="mEmail" data-bm="E-mel anda (pilihan)">Your email (optional)</label>
+        <input id="mEmail" name="email" type="email" autocomplete="email">
+
+        <label for="mText" data-bm="Mesej">Message</label>
+        <textarea id="mText" name="message" rows="5" required></textarea>
+
+        <input type="hidden" name="_subject" value="Message from your website">
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
+
+        <button type="submit" class="send" data-bm="Hantar mesej →">Send message →</button>
+        <p class="form-note" id="formNote" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <p class="closing" data-bm="Terima kasih kerana singgah — anda memang baik! ♡">Thanks for stopping by — you’re lovely! ♡</p>
+  </div>
+  <nav class="pager" aria-label="Page navigation">
+    <a class="prev" href="gallery.html"><span class="dir" aria-hidden="true">←</span><span class="ttl" data-bm="Galeri">Gallery</span></a>
+    <a class="next" href="index.html"><span class="dir" aria-hidden="true">↺</span><span class="ttl" data-bm="Utama">Home</span></a>
+  </nav>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <div class="brand">Jessica Fellycia ♡</div>
+        <p data-bm="Dibuat dengan penuh kasih &amp; sedikit keseronokan ✿">Made with love &amp; a little bit of fun ✿</p>
+      </div>
+      <div>
+        <h3 data-bm="Pautan pantas">Quick links</h3>
+        <ul>
+          <li><a href="background.html" data-bm="Latar Belakang">Background</a></li>
+          <li><a href="background.html#friends" data-bm="Kawan-kawan">Friends</a></li>
+          <li><a href="achievement.html" data-bm="Pencapaian">Achievements</a></li>
+          <li><a href="gallery.html" data-bm="Galeri">Gallery</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 data-bm="Ikuti">Follow</h3>
+        <ul>
+          <li><a href="https://www.instagram.com/itsjessicamichael_/?hl=en" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+          <li><a href="https://www.tiktok.com/@your_tiktok" target="_blank" rel="noopener noreferrer">TikTok</a></li>
+          <li><a href="#">Facebook</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="made">Made by nhr production♡ · 2026</div>
+  </div>
+</footer>
+<center><h6>The website is developed to fulfil the requirments of IMD318</h6></center>
+
+<script>
+(function () {
+  var $ = function (s) { return document.querySelector(s); };
+  var els = document.querySelectorAll('[data-bm]');
+  els.forEach(function (e) { e.setAttribute('data-en', e.innerHTML); });
+
+  /* Language */
+  function setLang(l) {
+    els.forEach(function (e) { e.innerHTML = e.getAttribute(l === 'bm' ? 'data-bm' : 'data-en'); });
+    document.documentElement.lang = l === 'bm' ? 'ms' : 'en';
+    $('#q').placeholder = l === 'bm' ? 'Cari halaman…' : 'Search pages…';
+    document.querySelectorAll('.lang button').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.dataset.l === l ? 'true' : 'false');
+    });
+    try { localStorage.setItem('site-lang', l); } catch (e) {}
+    render();
+  }
+  document.querySelectorAll('.lang button').forEach(function (b) {
+    b.addEventListener('click', function () { setLang(b.dataset.l); });
+  });
+
+  /* Search */
+  var pages = [
+    { en: 'Home', bm: 'Utama', u: 'index.html', k: 'home welcome hero utama' },
+    { en: 'Background', bm: 'Latar Belakang', u: 'background.html', k: 'about basics name nickname miri student journey school things i love latar' },
+    { en: 'Friends', bm: 'Kawan-kawan', u: 'background.html#friends', k: 'friends friendship kawan persahabatan' },
+    { en: 'Achievements', bm: 'Pencapaian', u: 'achievement.html', k: 'achievements awards wins pencapaian' },
+    { en: 'Gallery', bm: 'Galeri', u: 'gallery.html', k: 'gallery photos pictures video memories galeri gambar' },
+    { en: 'Contact', bm: 'Hubungi', u: 'contact.html', k: 'contact email instagram tiktok phone message send hubungi' }
+  ];
+  var panel = $('#searchPanel'), btn = $('#searchBtn'), input = $('#q'), list = $('#results');
+  function lang() { return document.documentElement.lang === 'ms' ? 'bm' : 'en'; }
+  function render() {
+    var q = input.value.trim().toLowerCase();
+    list.innerHTML = '';
+    pages.filter(function (p) {
+      return !q || (p.en + ' ' + p.bm + ' ' + p.k).toLowerCase().indexOf(q) > -1;
+    }).forEach(function (p) {
+      var li = document.createElement('li');
+      var a = document.createElement('a');
+      a.href = p.u; a.textContent = p[lang()];
+      var s = document.createElement('small'); s.textContent = p.u;
+      li.appendChild(a); li.appendChild(s); list.appendChild(li);
+    });
+  }
+  btn.addEventListener('click', function () {
+    var open = panel.hidden;
+    panel.hidden = !open;
+    btn.setAttribute('aria-expanded', String(open));
+    if (open) { render(); input.focus(); }
+  });
+  input.addEventListener('input', render);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !panel.hidden) { panel.hidden = true; btn.setAttribute('aria-expanded', 'false'); btn.focus(); }
+  });
+
+  /* Message form
+     1) Make a free form at formspree.io, copy its link, and replace YOUR_FORM_ID below.
+        Messages then arrive in your inbox straight from the website.
+     2) Until you do, the form falls back to opening the visitor's email app. */
+  var FORM_ENDPOINT = 'https://formspree.io/f/mdegwwwk';
+  var form = $('#msgForm'), note = $('#formNote');
+  var MSG = {
+    en: { sending: 'Sending…', ok: 'Thank you! Your message has been sent ♡', fail: 'Sorry, something went wrong. Please try again or email me directly.', mail: 'Your email app should open with your message ready. Just press send.' },
+    bm: { sending: 'Menghantar…', ok: 'Terima kasih! Mesej anda telah dihantar ♡', fail: 'Maaf, ada masalah. Sila cuba lagi atau e-mel saya terus.', mail: 'Aplikasi e-mel anda akan dibuka dengan mesej sedia ada. Tekan hantar sahaja.' }
+  };
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var L = lang();
+    if (FORM_ENDPOINT.indexOf('YOUR_FORM_ID') > -1) {
+      var to = document.querySelector('a[href^="mailto:"]').getAttribute('href').replace('mailto:', '');
+      var name = $('#mName').value.trim(), mail = $('#mEmail').value.trim(), text = $('#mText').value.trim();
+      var body = text + '\n\n— ' + name + (mail ? ' (' + mail + ')' : '');
+      window.location.href = 'mailto:' + to + '?subject=' + encodeURIComponent('Message from your website') + '&body=' + encodeURIComponent(body);
+      note.textContent = MSG[L].mail;
+      return;
+    }
+    var send = form.querySelector('.send');
+    send.disabled = true;
+    note.textContent = MSG[L].sending;
+    fetch(FORM_ENDPOINT, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); form.reset(); note.textContent = MSG[L].ok; })
+      .catch(function () { note.textContent = MSG[L].fail; })
+      .then(function () { send.disabled = false; });
+  });
+
+  /* Restore saved language */
+  try { if (localStorage.getItem('site-lang') === 'bm') setLang('bm'); } catch (e) {}
+})();
+</script>
+<script src="fun.js"></script>
+</body>
+</html>

@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About · Jessica Fellycia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="flower.png">
+<style>
+:root {
+  --bg: #faf8f6;
+  --ink: #1c1715;
+  --muted: #3d342f;
+  --matcha: #46603a;
+  --line: #e7e1dc;
+  --accent: #a14762;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+body::before {
+  --wash: 0.6;
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(rgba(250, 248, 246, var(--wash)), rgba(250, 248, 246, var(--wash))),
+    url("background.jpg") center / cover no-repeat;
+}
+a { color: inherit; }
+a:focus-visible, button:focus-visible, input:focus-visible, .photo img:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+.wrap { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
+
+/* Top utility bar */
+.topbar { border-bottom: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+.topbar .wrap { display: flex; justify-content: flex-end; align-items: center; padding-top: 8px; padding-bottom: 8px; gap: 16px; flex-wrap: wrap; }
+.tools { display: flex; align-items: center; gap: 20px; }
+.topbar button { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; }
+.topbar button:hover, .topbar button[aria-pressed="true"] { color: var(--ink); }
+.topbar button[aria-pressed="true"] { border-bottom: 1px solid var(--accent); }
+.lang { display: flex; gap: 8px; }
+
+/* Search */
+#searchPanel { border-bottom: 1px solid var(--line); background: rgba(255,255,255,.7); }
+#searchPanel .wrap { padding-top: 16px; padding-bottom: 16px; }
+#q { width: 100%; padding: 12px 16px; font: inherit; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink); }
+#results { list-style: none; margin: 12px 0 0; padding: 0; }
+#results li { padding: 6px 0; }
+#results a { text-decoration: none; }
+#results a:hover { color: var(--accent); }
+#results small { color: var(--muted); margin-left: 8px; }
+
+/* Header + menu */
+header .wrap { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; padding-top: 28px; padding-bottom: 28px; }
+.logo { font-family: "Fraunces", Georgia, serif; font-size: 22px; text-decoration: none; }
+nav { display: flex; flex-wrap: wrap; gap: 8px 26px; }
+nav a { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); text-decoration: none; padding-bottom: 3px; border-bottom: 1px solid transparent; transition: color .2s, border-color .2s; }
+nav a:hover { color: var(--ink); }
+nav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--accent); }
+
+main { max-width: 1000px; margin: 0 auto; padding: 72px 24px 96px; }
+
+.intro { max-width: 600px; margin-bottom: 72px; }
+h1 {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(40px, 7vw, 64px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin: 0 0 24px;
+}
+.intro p { color: var(--muted); font-size: 18px; margin: 0; }
+
+section {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 24px 48px;
+  padding: 40px 0;
+  border-top: 1px solid var(--line);
+}
+h2 { font-family: "Fraunces", Georgia, serif; font-weight: 500; font-size: 20px; margin: 0; }
+
+dl { margin: 0; display: grid; grid-template-columns: 120px 1fr; gap: 12px 24px; }
+dt { color: var(--muted); font-size: 14px; }
+dd { margin: 0; }
+
+section p { margin: 0; max-width: 560px; }
+ul { list-style: none; margin: 0; padding: 0; }
+li { padding: 10px 0; border-bottom: 1px solid var(--line); }
+li:first-child { padding-top: 0; }
+li:last-child { border-bottom: 0; padding-bottom: 0; }
+
+.lead { margin-bottom: 32px !important; color: var(--muted); }
+
+.carousel { position: relative; min-width: 0; }
+.track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; outline-offset: 6px; }
+.track::-webkit-scrollbar { display: none; }
+.slide { flex: 0 0 100%; scroll-snap-align: start; min-width: 0; }
+.photo { position: relative; aspect-ratio: 4 / 3; background: #eee7e1; border-radius: 4px; overflow: hidden; display: grid; place-items: center; color: var(--muted); font-size: 14px; margin-bottom: 24px; }
+.photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; cursor: zoom-in; }
+.slide h3 { font-family: "Fraunces", Georgia, serif; font-weight: 500; font-size: 20px; margin: 0 0 4px; }
+.slide .meta { color: var(--muted); font-size: 14px; margin-bottom: 12px; }
+.slide dl { grid-template-columns: 140px 1fr; margin-top: 16px; }
+.caption { color: var(--muted); font-size: 14px; margin: 0; }
+.zoom-hint { font-size: 13px; color: var(--muted); margin: -12px 0 20px; }
+
+.controls { display: flex; align-items: center; justify-content: space-between; margin-top: 24px; }
+.dots { display: flex; gap: 10px; }
+.dot { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 50%; background: var(--line); cursor: pointer; transition: background .2s; }
+.dot[aria-current="true"] { background: var(--accent); }
+.arrows { display: flex; gap: 8px; }
+.arrow { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: transparent; color: var(--ink); font-size: 16px; cursor: pointer; transition: border-color .2s, color .2s; }
+.arrow:hover { border-color: var(--accent); color: var(--accent); }
+.dot:focus-visible, .arrow:focus-visible, .track:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* Smaller friend photo and justified text */
+#friends .photo { max-width: 260px; aspect-ratio: 4 / 5; }
+section p, .slide dd { text-align: justify; hyphens: auto; }
+.slide dl { grid-template-columns: 1fr; gap: 4px; margin-top: 8px; }
+.slide dt { margin-top: 16px; }
+
+/* Things I love + music player */
+.loves { display: grid; }
+.love { display: grid; grid-template-columns: 170px 1fr; gap: 6px 24px; padding: 20px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+.love:first-child { padding-top: 0; }
+.love:last-child { border-bottom: 0; padding-bottom: 0; }
+.love .k { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.songs { display: grid; gap: 10px; margin-top: 14px; }
+.song { display: flex; align-items: center; gap: 14px; padding: 12px 16px; background: rgba(255,255,255,.7); border: 1px solid var(--line); border-radius: 8px; }
+.cover { position: relative; flex: none; width: 56px; height: 56px; border-radius: 8px; overflow: hidden; background: var(--matcha); color: #fff; display: grid; place-items: center; font-size: 22px; box-shadow: 0 2px 8px rgba(40,30,20,.22); transition: border-radius .4s; }
+.cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.song.playing .cover { border-radius: 50%; animation: spin 8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .song.playing .cover { animation: none; } }
+.play { flex: none; width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--matcha); color: #fff; font-size: 13px; cursor: pointer; transition: background .2s; }
+.play:hover { background: var(--accent); }
+.song-info { flex: 0 1 190px; min-width: 0; display: flex; flex-direction: column; line-height: 1.3; }
+.song-info strong { font-family: "Fraunces", Georgia, serif; font-weight: 500; font-size: 16px; }
+.song-info span { font-size: 13px; color: var(--muted); }
+.bar { flex: 1; height: 6px; background: var(--line); border-radius: 3px; cursor: pointer; overflow: hidden; }
+.fill { display: block; height: 100%; width: 0; background: var(--accent); }
+.time { flex: none; min-width: 34px; text-align: right; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.song.missing { opacity: .6; }
+@media (max-width: 640px) {
+  .love { grid-template-columns: 1fr; gap: 4px; }
+  .song { flex-wrap: wrap; }
+  .cover { width: 48px; height: 48px; }
+  .song-info { flex: 1 1 auto; }
+  .bar { flex-basis: 100%; order: 3; }
+}
+
+/* Enlarged photo (press to zoom) */
+dialog { border: 0; padding: 16px; border-radius: 6px; background: var(--bg); color: var(--ink); max-width: min(92vw, 900px); }
+dialog::backdrop { background: rgba(43, 37, 35, 0.75); }
+dialog img { display: block; max-width: 100%; max-height: 72vh; margin: 0 auto; border-radius: 3px; }
+dialog p { margin-top: 12px; text-align: center; }
+.close { display: block; margin: 0 0 12px auto; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); background: transparent; color: var(--ink); font-size: 18px; cursor: pointer; }
+.close:hover { border-color: var(--accent); color: var(--accent); }
+
+/* Previous / next page buttons */
+.pager { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 56px; }
+.pager a { display: inline-flex; align-items: center; gap: 8px; padding: 8px 18px; background: rgba(255,255,255,.7); border: 1px solid var(--line); border-radius: 999px; font-size: 14px; text-decoration: none; color: var(--ink); transition: border-color .2s, color .2s, transform .2s; }
+.pager a:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+.pager .next { margin-left: auto; flex-direction: row-reverse; }
+.pager .dir { color: var(--accent); }
+.pager .ttl { font-family: "Fraunces", Georgia, serif; font-size: 15px; }
+
+/* Footer */
+footer { border-top: 1px solid var(--line); background: rgba(250,248,246,.35); font-size: 14px; }
+.cols { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 40px; padding: 48px 0 32px; }
+footer h3 { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--matcha); font-weight: 500; margin: 0 0 14px; }
+footer .brand { font-family: "Fraunces", Georgia, serif; font-size: 20px; margin-bottom: 6px; }
+footer ul { list-style: none; margin: 0; padding: 0; }
+footer li { padding: 3px 0; border: 0; }
+footer a { text-decoration: none; color: var(--muted); }
+footer a:hover { color: var(--accent); }
+footer p { max-width: none; }
+.made { text-align: center; padding: 24px 0; border-top: 1px solid var(--line); color: var(--muted); }
+center { display: block; padding: 12px 24px 40px; }
+center h6 { margin: 0; font-size: 12px; font-weight: 400; color: var(--muted); text-align: center; }
+
+@media (max-width: 800px) { .cols { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 480px) { .cols { grid-template-columns: 1fr; } }
+
+@media (max-width: 640px) {
+  main { padding-top: 40px; }
+  section { grid-template-columns: 1fr; gap: 16px; }
+  dl { grid-template-columns: 100px 1fr; gap: 10px 16px; }
+}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="tools">
+      <button id="searchBtn" aria-expanded="false" aria-controls="searchPanel" data-bm="Cari">Search</button>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-l="en" aria-pressed="true">EN</button>
+        <span aria-hidden="true">|</span>
+        <button type="button" data-l="bm" aria-pressed="false">BM</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="searchPanel" hidden>
+  <div class="wrap">
+    <input id="q" type="search" placeholder="Search pages…" aria-label="Search pages" autocomplete="off">
+    <ul id="results"></ul>
+  </div>
+</div>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="index.html">Jessica Fellycia ♡</a>
+    <nav aria-label="Main">
+      <a href="index.html" data-bm="Utama">Home</a>
+      <a href="background.html" aria-current="page" data-bm="Latar Belakang">Background</a>
+      <a href="background.html#friends" data-bm="Kawan-kawan">Friends</a>
+      <a href="achievement.html" data-bm="Pencapaian">Achievements</a>
+      <a href="gallery.html" data-bm="Galeri">Gallery</a>
+      <a href="contact.html" data-bm="Hubungi">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="intro">
+    <h1 data-bm="Sedikit tentang saya">A little about me</h1>
+    <p data-bm="Kisah saya, dari mana saya datang, dan perkara yang membentuk diri saya.">My story, where I’m from, and the things that make me who I am.</p>
+  </div>
+
+  <section>
+    <h2 data-bm="Asas">The basics</h2>
+    <dl>
+      <dt data-bm="Nama">Name</dt><dd>Jessica Fellycia anak Michael</dd>
+      <dt data-bm="Nama panggilan">Nickname</dt><dd>Sica or Jess</dd>
+      <dt data-bm="Asal">From</dt><dd>Miri</dd>
+      <dt data-bm="Kini">Currently</dt><dd data-bm="Pelajar">Student</dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2 data-bm="Perjalanan saya setakat ini">My journey so far</h2>
+    <p>
+     I studied at SMK St Joseph Miri and now I'm at Universiti Teknologi Mara Kampus Samarahan Cawangan Sarawak
+      I’m learning new things, meeting great people and working towards my goals.
+    </p>
+  </section>
+
+  <section>
+    <h2 data-bm="Perkara yang saya suka">Things I love</h2>
+    <div class="loves">
+      <div class="love">
+        <div class="k" data-bm="Hobi kegemaran">Favourite hobby</div>
+        <div class="v">Singing &amp; Doomscroll</div>
+      </div>
+
+      <div class="love">
+        <div class="k" data-bm="Muzik atau artis kegemaran">Favourite music or artist</div>
+        <div class="v">
+          The Weeknd and Beyoncé
+          <div class="songs">
+            <!-- Cover: save the album picture as cover1.jpg / cover2.jpg in the same folder -->
+            <div class="song">
+              <div class="cover"><span aria-hidden="true">♪</span><img src="cover1.jpg" alt="Album cover of Moth to a flame" onerror="this.remove()"></div>
+              <button type="button" class="play" aria-label="Play">▶</button>
+              <div class="song-info"><strong>Moth to a flame</strong><span>The Weeknd</span></div>
+              <div class="bar" role="progressbar" aria-label="Song progress"><span class="fill"></span></div>
+              <span class="time">0:00</span>
+              <audio preload="none" src="song1.mp3"></audio>
+            </div>
+            <div class="song">
+              <div class="cover"><span aria-hidden="true">♪</span><img src="cover2.jpg" alt="Album cover of All Night" onerror="this.remove()"></div>
+              <button type="button" class="play" aria-label="Play">▶</button>
+              <div class="song-info"><strong>All Night</strong><span>Beyoncé</span></div>
+              <div class="bar" role="progressbar" aria-label="Song progress"><span class="fill"></span></div>
+              <span class="time">0:00</span>
+              <audio preload="none" src="song2.mp3"></audio>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="love">
+        <div class="k" data-bm="Makanan atau minuman kegemaran">Favourite food or drink</div>
+        <div class="v">Char kuey teow, Dimsum &amp; Noodles</div>
+      </div>
+
+      <div class="love">
+        <div class="k" data-bm="Perkara yang membuat saya gembira">Something that makes me happy</div>
+        <div class="v">Probably presents or gift no matter what the occasion is.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="friends">
+    <h2 data-bm="Kawan-kawan saya">My friends</h2>
+    <div>
+      <p class="lead" data-bm="Insan di sekeliling saya telah membentuk diri saya. Berikut beberapa daripada mereka, bagaimana kami bertemu dan apa yang menjadikan mereka istimewa.">
+        The people around me have shaped who I am. Here are a few of them,
+        how we met and what makes them special.
+      </p>
+      <p class="zoom-hint" data-bm="Ketik gambar untuk lihat lebih besar.">Tap a photo to see it bigger.</p>
+      <div class="carousel">
+        <div class="track" tabindex="0" aria-label="My friends">
+          <article class="slide" aria-label="Friend 1 of 2">
+            <div class="photo"><span>Add photo: friend1.jpg</span><img src="friend1.jpg" alt="Nur Husnina" onerror="this.remove()"></div>
+            <h3>Nur Husnina</h3>
+            <div class="meta">Friends since 2024 · We met at UiTM Samarahan</div>
+            <p>Things i like about Husnina.
+Husnina is someone who i really look up to and i truly value our friendships throughout our meetings at uni. She is so supportive in every decisions i made and a very kind plus humble as a person. Not to mention that she is a funny girl and fun to be with also... That is what i like about her</p>
+            <dl>
+              <dt data-bm="Bagaimana kami bertemu">How we met</dt><dd> We met during semester 1 and its still fresh in my mind that i thought she is arrogant and show off kinda girl, but thank goodness I was wrong and she is so far beyond everything i thought. Then, the second day of our class we finally interact with each other and after a few weeks i found out we became friends because i can speak Bahasa Sarawak HAHAHAHAHA. The reason why is most of her friends from secondary school unable to speak the language, so its quite rare to see Iban people speak bahasa Sarawak. So, that is how we became close untill this day and will be friend until death do us apart.</dd>
+
+              <dt data-bm="Apa yang saya kagumi">What I admire</dt><dd>One thing out of many other things i admire or truly like about nina is that she never gave up, eventhough she is exhausted from the things that happened. She has that passion instilled in her ever since i knew her. Nina also the kind of person that will put everything aside and sit with you when you are down or at the lowest point of you life, she will always be there not matter what the circumstances. She may have not noticed it but she is someone who everyone needs in their life, at least one. The way she has this effortless ways of bringing comfort and positivity to others is without question. That is all from me, thank you.</dd>
+
+              <dt data-bm="Kenangan kegemaran">Favourite memory</dt><dd>There are so many of them but my favourite memory will be the day Nina received her Dean list certificate. We had a blast and sang together like no one could hear us and sang on the top of our lungs HAHAHAHAHA, but overall i am soooo proud of who she is and she deserved everthing in this world despite all the hard work and efforts she put into every aspect of her life, especially her academic. Other than that, my favourite memory will be our time in the class during lecture where we do everthing together and had the same humour HAHAHAHAHA i really like that. The time we hangout at surau until midnight just to fill our leisure time and still did not get tired at all though the next day got classes HAHAHAHA... there still many more of them that i can't say but these are of the memories that i will cherish forever.</dd>
+            </dl>
+          </article>
+          <article class="slide" aria-label="Friend 2 of 2">
+            <div class="photo"><span>Add photo: friend2.jpg</span><img src="friend2.jpg" alt="Vyron Qymberlly" onerror="this.remove()"></div>
+            <h3>Vyron Qymberlly</h3>
+            <div class="meta">Friends since 2024 ·We met at UiTM Samarahan</div>
+            <p>Vyron Qymberlly is my roommate since semester 1(2024) and as we grew up and get close to each other every time, she is more like a sister to me rather than a friend. She is known for her beauty  and does not talk too much with other people but once you get to know her, she can't event stop for a second and yet she in a funny person.</p>
+            <dl>
+              <dt data-bm="Bagaimana kami bertemu">How we met</dt><dd>So we basically met as roommates from semester 1 until semester 4 and sadly parts our way during semester 5 but we still do hang out with each other when we have our free time to chit chat. Vyron is an Iban girl born and raised in Kapit and she has made her journey here in UiTM to pursue the her studies as IM student. She is a year younger than me and i treat her as my own sister as well. So, that is some short story of our meetings while we were here in uni.</dd>
+              <dt data-bm="Apa yang saya kagumi">What I admire</dt><dd>Vyron is someone who i can share every story and every aspect of my life with. She never judged me whenever i made the wrong decision instead she helped me to reflect on my own action and always be there to listen to every problems in my life. I am beyond grateful to have someone like her and she is more than that. More than a words can describe. Besides that, she lights up my mood whenever i felt sad or exhausted and she never failed to make me burst out laughing till i cried my eyes out HAHAHAHAHA...so whenever i'm having a bad time, i will always come up to her and told her everything that makes me sad. To sum up, she is a very kind and the most genuine person you can be with and i definitely will miss every moments we had together...</dd>
+              <dt data-bm="Kenangan kegemaran">Favourite memory</dt><dd>Back in semester 4, i'd always went back with her to her aunty's house and barbeque together. After that, we will always went outside eating and bought ourselves some good food for self rewards. There were a lots of them but i can't name them one by one, but these are one of my favourite moment to shared.</dd>
+            </dl>
+          </article>
+        </div>
+        <div class="controls">
+          <div class="dots" role="group" aria-label="Choose slide"></div>
+          <div class="arrows">
+            <button class="arrow prev" aria-label="Previous">←</button>
+            <button class="arrow next" aria-label="Next">→</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <nav class="pager" aria-label="Page navigation">
+    <a class="prev" href="index.html"><span class="dir" aria-hidden="true">←</span><span class="ttl" data-bm="Utama">Home</span></a>
+    <a class="next" href="achievement.html"><span class="dir" aria-hidden="true">→</span><span class="ttl" data-bm="Pencapaian">Achievements</span></a>
+  </nav>
+</main>
+
+<dialog id="viewer" aria-label="Enlarged photo">
+  <button class="close" aria-label="Close">×</button>
+  <img src="" alt="">
+  <p></p>
+</dialog>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <div class="brand">Jessica Fellycia ♡</div>
+        <p data-bm="Sebuah kisah kecil, banyak kenangan.">A little story, a lot of memories.</p>
+      </div>
+      <div>
+        <h3 data-bm="Pautan pantas">Quick links</h3>
+        <ul>
+          <li><a href="background.html" data-bm="Latar Belakang">Background</a></li>
+          <li><a href="background.html#friends" data-bm="Kawan-kawan">Friends</a></li>
+          <li><a href="achievement.html" data-bm="Pencapaian">Achievements</a></li>
+          <li><a href="gallery.html" data-bm="Galeri">Gallery</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 data-bm="Ikuti">Follow</h3>
+        <ul>
+          <li><a href="https://www.instagram.com/itsjessicamichael_/?hl=en" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+          <li><a href="https://www.tiktok.com/@your_tiktok" target="_blank" rel="noopener noreferrer">TikTok</a></li>
+          <li><a href="#">Facebook</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="made">Made by nhr production♡ · 2026</div>
+  </div>
+</footer>
+<center><h6>The website is developed to fulfil the requirments of IMD318</h6></center>
+<script>
+document.querySelectorAll('.carousel').forEach(function (c) {
+  var track = c.querySelector('.track');
+  var slides = track.children;
+  var dotsBox = c.querySelector('.dots');
+  var smooth = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+  var dots = [];
+
+  function goTo(i) {
+    i = Math.max(0, Math.min(slides.length - 1, i));
+    track.scrollTo({ left: i * track.clientWidth, behavior: smooth });
+  }
+  function current() { return Math.round(track.scrollLeft / track.clientWidth); }
+  function update() {
+    var i = current();
+    dots.forEach(function (d, n) { d.setAttribute('aria-current', n === i ? 'true' : 'false'); });
+  }
+
+  for (var n = 0; n < slides.length; n++) {
+    (function (n) {
+      var d = document.createElement('button');
+      d.className = 'dot';
+      d.setAttribute('aria-label', 'Go to slide ' + (n + 1));
+      d.addEventListener('click', function () { goTo(n); });
+      dotsBox.appendChild(d);
+      dots.push(d);
+    })(n);
+  }
+
+  c.querySelector('.prev').addEventListener('click', function () { goTo(current() - 1); });
+  c.querySelector('.next').addEventListener('click', function () { goTo(current() + 1); });
+  track.addEventListener('scroll', update, { passive: true });
+  track.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(current() - 1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); goTo(current() + 1); }
+  });
+  window.addEventListener('resize', update);
+  update();
+});
+</script>
+<script>
+(function () {
+  var $ = function (s) { return document.querySelector(s); };
+  var els = document.querySelectorAll('[data-bm]');
+  els.forEach(function (e) { e.setAttribute('data-en', e.innerHTML); });
+
+  function setLang(l) {
+    els.forEach(function (e) { e.innerHTML = e.getAttribute(l === 'bm' ? 'data-bm' : 'data-en'); });
+    document.documentElement.lang = l === 'bm' ? 'ms' : 'en';
+    $('#q').placeholder = l === 'bm' ? 'Cari halaman…' : 'Search pages…';
+    document.querySelectorAll('.lang button').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.dataset.l === l ? 'true' : 'false');
+    });
+    try { localStorage.setItem('site-lang', l); } catch (e) {}
+    render();
+  }
+  document.querySelectorAll('.lang button').forEach(function (b) {
+    b.addEventListener('click', function () { setLang(b.dataset.l); });
+  });
+
+  var pages = [
+    { en: 'Home', bm: 'Utama', u: 'index.html', k: 'home welcome hero utama' },
+    { en: 'Background', bm: 'Latar Belakang', u: 'background.html', k: 'about basics name nickname miri student journey school things i love latar' },
+    { en: 'Friends', bm: 'Kawan-kawan', u: 'background.html#friends', k: 'friends friendship kawan persahabatan' },
+    { en: 'Achievements', bm: 'Pencapaian', u: 'achievement.html', k: 'achievements awards wins pencapaian' },
+    { en: 'Gallery', bm: 'Galeri', u: 'gallery.html', k: 'gallery photos pictures video memories galeri gambar' },
+    { en: 'Contact', bm: 'Hubungi', u: 'contact.html', k: 'contact email phone message hubungi' }
+  ];
+  var panel = $('#searchPanel'), btn = $('#searchBtn'), input = $('#q'), list = $('#results');
+  function lang() { return document.documentElement.lang === 'ms' ? 'bm' : 'en'; }
+  function render() {
+    var q = input.value.trim().toLowerCase();
+    list.innerHTML = '';
+    pages.filter(function (p) {
+      return !q || (p.en + ' ' + p.bm + ' ' + p.k).toLowerCase().indexOf(q) > -1;
+    }).forEach(function (p) {
+      var li = document.createElement('li');
+      var a = document.createElement('a');
+      a.href = p.u; a.textContent = p[lang()];
+      var sm = document.createElement('small'); sm.textContent = p.u;
+      li.appendChild(a); li.appendChild(sm); list.appendChild(li);
+    });
+  }
+  btn.addEventListener('click', function () {
+    var open = panel.hidden;
+    panel.hidden = !open;
+    btn.setAttribute('aria-expanded', String(open));
+    if (open) { render(); input.focus(); }
+  });
+  input.addEventListener('input', render);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !panel.hidden) { panel.hidden = true; btn.setAttribute('aria-expanded', 'false'); btn.focus(); }
+  });
+
+  /* Press a photo to see it bigger */
+  var dlg = $('#viewer'), big = dlg.querySelector('img'), cap = dlg.querySelector('p');
+  function openPhoto(img) {
+    var slide = img.closest('.slide');
+    var title = slide.querySelector('h3') || slide.querySelector('figcaption');
+    big.src = img.currentSrc || img.src;
+    big.alt = img.alt;
+    cap.textContent = title ? title.textContent : '';
+    dlg.showModal();
+  }
+  document.querySelectorAll('.carousel .photo img').forEach(function (img) {
+    img.tabIndex = 0;
+    img.setAttribute('role', 'button');
+    img.addEventListener('click', function () { openPhoto(img); });
+    img.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openPhoto(img); }
+    });
+  });
+  dlg.querySelector('.close').addEventListener('click', function () { dlg.close(); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+
+
+  document.addEventListener('play', function (e) {
+    document.querySelectorAll('audio').forEach(function (a) { if (a !== e.target) a.pause(); });
+  }, true);
+  document.querySelectorAll('.song').forEach(function (box) {
+    var audio = box.querySelector('audio'), btn = box.querySelector('.play');
+    var fill = box.querySelector('.fill'), bar = box.querySelector('.bar'), time = box.querySelector('.time');
+    function fmt(t) { t = Math.floor(t || 0); return Math.floor(t / 60) + ':' + ('0' + (t % 60)).slice(-2); }
+    btn.addEventListener('click', function () { audio.paused ? audio.play() : audio.pause(); });
+    audio.addEventListener('play', function () { btn.textContent = '❚❚'; btn.setAttribute('aria-label', 'Pause'); box.classList.add('playing'); });
+    audio.addEventListener('pause', function () { btn.textContent = '▶'; btn.setAttribute('aria-label', 'Play'); box.classList.remove('playing'); });
+    audio.addEventListener('ended', function () { fill.style.width = '0'; time.textContent = '0:00'; box.classList.remove('playing'); });
+    audio.addEventListener('timeupdate', function () {
+      if (audio.duration) fill.style.width = (audio.currentTime / audio.duration * 100) + '%';
+      time.textContent = fmt(audio.currentTime);
+    });
+    bar.addEventListener('click', function (e) {
+      if (!audio.duration) return;
+      var r = bar.getBoundingClientRect();
+      audio.currentTime = ((e.clientX - r.left) / r.width) * audio.duration;
+    });
+    audio.addEventListener('error', function () {
+      box.classList.add('missing');
+      time.textContent = 'no file';
+    });
+  });
+
+  try { if (localStorage.getItem('site-lang') === 'bm') setLang('bm'); } catch (e) {}
+})();
+</script>
+<script src="fun.js"></script>
+</body>
+</html>
